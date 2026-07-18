@@ -1,5 +1,19 @@
 import z from "zod";
 
+export const loginSchema = z.object({
+  email: z.email(),
+  password: z.string().min(6, "رمز عبور باید حداقل 6 کاراکتر باشد."),
+});
+
+export const registerSchema = z.object({
+  name: z
+    .string()
+    .min(2, "نام وارد شده کوتاه است.")
+    .max(30, "نام وارد شده بلند است."),
+  email: z.email(),
+  password: z.string().min(6, "رمز عبور باید حداقل 6 کاراکتر باشد."),
+});
+
 export const bookSchema = z
   .object({
     title: z

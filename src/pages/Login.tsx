@@ -3,6 +3,8 @@ import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import Spinner from "../components/Spinner";
+import { loginSchema } from "../utils/validators";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 interface LoginFormValues {
   email: string;
@@ -23,6 +25,7 @@ export default function Login() {
       email: "",
       password: "",
     },
+    resolver: zodResolver(loginSchema),
   });
 
   useEffect(() => {
@@ -55,10 +58,6 @@ export default function Login() {
             type="email"
             {...registerField("email", {
               required: "ایمیل الزامی است",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "ایمیل معتبر وارد کنید",
-              },
             })}
             disabled={loading || isSubmitting}
           />
