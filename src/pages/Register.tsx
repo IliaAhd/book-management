@@ -3,6 +3,8 @@ import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import Spinner from "../components/Spinner";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema } from "../utils/validators";
 
 interface RegisterFormValues {
   name: string;
@@ -31,6 +33,7 @@ export default function Register() {
       email: "",
       password: "",
     },
+    resolver: zodResolver(registerSchema),
   });
 
   useEffect(() => {

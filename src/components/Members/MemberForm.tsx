@@ -17,7 +17,7 @@ export default function MemberForm({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<MemberSchemaType>({
     resolver: zodResolver(memberSchema),
   });
@@ -58,7 +58,7 @@ export default function MemberForm({
                 minLength: 2,
                 maxLength: 30,
               })}
-              disabled={isPending}
+              disabled={isPending || isSubmitting}
               dir="auto"
             />
             <div className="err">{errors.name?.message}</div>
@@ -75,7 +75,7 @@ export default function MemberForm({
                 minLength: 11,
                 maxLength: 11,
               })}
-              disabled={isPending}
+              disabled={isPending || isSubmitting}
               style={{ direction: "ltr", textAlign: "left" }}
             />
             <div className="err">{errors.phone?.message}</div>
@@ -86,9 +86,9 @@ export default function MemberForm({
           <button
             className="btn btn-primary"
             type="submit"
-            disabled={isPending}
+            disabled={isPending || isSubmitting}
           >
-            {isPending && <Spinner />}
+            {(isPending || isSubmitting) && <Spinner />}
             {editValues ? "ذخیره تغییرات" : "افزودن عضو"}
           </button>
           <button

@@ -15,7 +15,7 @@ export default function LoanForm({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<LoanSchemaType>({
     resolver: zodResolver(loanSchema),
@@ -44,7 +44,11 @@ export default function LoanForm({
         <div className="modal-body">
           <div className="field">
             <label htmlFor="book">کتاب</label>
-            <select id="book" {...register("bookId")} disabled={isPending}>
+            <select
+              id="book"
+              {...register("bookId")}
+              disabled={isPending || isSubmitting}
+            >
               {booksData?.books.map(
                 (book) =>
                   book.available && (
@@ -58,7 +62,11 @@ export default function LoanForm({
           </div>
           <div className="field" id="f-member">
             <label htmlFor="member">عضو</label>
-            <select id="member" {...register("memberId")} disabled={isPending}>
+            <select
+              id="member"
+              {...register("memberId")}
+              disabled={isPending || isSubmitting}
+            >
               {membersData?.members.map((member) => (
                 <option value={member.id} key={member.id}>
                   {member.name}
@@ -78,7 +86,7 @@ export default function LoanForm({
                 setValueAs: (value) => Number(value),
                 min: 1,
               })}
-              disabled={isPending}
+              disabled={isPending || isSubmitting}
             />
             <div className="err">{errors.days?.message}</div>
             <div className="err">{errors.form?.message}</div>
@@ -88,7 +96,7 @@ export default function LoanForm({
 
         <div className="modal-foot">
           <button className="btn btn-primary" type="submit">
-            {isPending && <Spinner />}
+            {(isPending || isSubmitting) && <Spinner />}
             ثبت امانت
           </button>
           <button

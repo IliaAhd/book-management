@@ -16,7 +16,7 @@ export default function BookForm({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<BookSchemaType>({
     resolver: zodResolver(bookSchema),
@@ -67,7 +67,7 @@ export default function BookForm({
                   minLength: 2,
                   required: { value: true, message: "نام کتاب الزامی است." },
                 })}
-                disabled={isPending}
+                disabled={isPending || isSubmitting}
               />
               <div className="err">{errors.title?.message}</div>
             </div>
@@ -82,7 +82,7 @@ export default function BookForm({
                   minLength: 2,
                   required: { value: true, message: "نام نویسنده الزامی است." },
                 })}
-                disabled={isPending}
+                disabled={isPending || isSubmitting}
               />
               <div className="err">{errors.author?.message}</div>
             </div>
@@ -99,7 +99,7 @@ export default function BookForm({
                   maxLength: 10,
                   required: { value: true, message: "دسته بندی الزامی است." },
                 })}
-                disabled={isPending}
+                disabled={isPending || isSubmitting}
               />
               <div className="err">{errors.category?.message}</div>
             </div>
@@ -117,7 +117,7 @@ export default function BookForm({
                   maxLength: 6,
                   required: { value: true, message: "شماره ثبت الزامی است." },
                 })}
-                disabled={isPending}
+                disabled={isPending || isSubmitting}
               />
               <div className="err">{errors.callNo?.message}</div>
             </div>
@@ -136,7 +136,7 @@ export default function BookForm({
                   max: 1000,
                   required: { value: true, message: "تعداد نسخه الزامی است." },
                 })}
-                disabled={isPending}
+                disabled={isPending || isSubmitting}
               />
               <div className="err">{errors.copies?.message}</div>
               <div className="err">{error?.message}</div>
@@ -147,9 +147,9 @@ export default function BookForm({
             <button
               className="btn btn-primary"
               type="submit"
-              disabled={isPending}
+              disabled={isPending || isSubmitting}
             >
-              {isPending && <Spinner />}
+              {(isPending || isSubmitting) && <Spinner />}
               {editValues ? "ویرایش کتاب" : "افزودن کتاب"}
             </button>
             <button
