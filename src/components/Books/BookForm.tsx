@@ -20,7 +20,15 @@ export default function BookForm({
     reset,
   } = useForm<BookSchemaType>({
     resolver: zodResolver(bookSchema),
+    defaultValues: {
+      title: editValues?.title || "",
+      author: editValues?.author || "",
+      category: editValues?.category || "",
+      callNo: editValues?.callNo || "",
+      copies: editValues?.copies || 1,
+    },
   });
+
   const { mutate, isPending, error } = useLibraryMutation({
     key: "books",
     editValues,
@@ -40,7 +48,7 @@ export default function BookForm({
     <div className="overlay">
       <div className="modal">
         <div className="modal-head">
-          <h2>کتاب جدید</h2>
+          <h2>{editValues ? "ویرایش کتاب" : "کتاب جدید"}</h2>
           <button
             className="modal-close"
             type="button"
@@ -50,24 +58,15 @@ export default function BookForm({
           </button>
         </div>
 
-        <form
-          onSubmit={handleSubmit((data) => {
-            console.log(data);
-            mutate(data);
-          })}
-        >
+        <form onSubmit={handleSubmit((data) => mutate(data))}>
           <div className="modal-body">
             <div className={`field ${errors.title && "invalid"}`}>
               <label htmlFor="title">عنوان کتاب</label>
               <input
-                defaultValue={editValues?.title}
                 id="title"
-                minLength={2}
-                {...register("title", {
-                  minLength: 2,
-                  required: { value: true, message: "نام کتاب الزامی است." },
-                })}
+                {...register("title")}
                 disabled={isPending || isSubmitting}
+                placeholder="بوف کور"
               />
               <div className="err">{errors.title?.message}</div>
             </div>
@@ -75,14 +74,10 @@ export default function BookForm({
             <div className={`field ${errors.author && "invalid"}`}>
               <label htmlFor="author">نویسنده</label>
               <input
-                defaultValue={editValues?.author}
                 id="author"
-                minLength={2}
-                {...register("author", {
-                  minLength: 2,
-                  required: { value: true, message: "نام نویسنده الزامی است." },
-                })}
+                {...register("author")}
                 disabled={isPending || isSubmitting}
+                placeholder="صادق هدایت"
               />
               <div className="err">{errors.author?.message}</div>
             </div>
@@ -90,16 +85,10 @@ export default function BookForm({
             <div className={`field ${errors.category && "invalid"}`}>
               <label htmlFor="category">دسته‌بندی</label>
               <input
-                defaultValue={editValues?.category}
                 id="category"
-                minLength={2}
-                maxLength={10}
-                {...register("category", {
-                  minLength: 2,
-                  maxLength: 10,
-                  required: { value: true, message: "دسته بندی الزامی است." },
-                })}
+                {...register("category")}
                 disabled={isPending || isSubmitting}
+                placeholder="رمان"
               />
               <div className="err">{errors.category?.message}</div>
             </div>
@@ -107,17 +96,11 @@ export default function BookForm({
             <div className={`field ${errors.callNo && "invalid"}`}>
               <label htmlFor="callno">شماره ثبت (Call No)</label>
               <input
-                defaultValue={editValues?.callNo}
                 id="callno"
                 style={{ direction: "ltr", textAlign: "left" }}
-                minLength={2}
-                maxLength={6}
-                {...register("callNo", {
-                  minLength: 2,
-                  maxLength: 6,
-                  required: { value: true, message: "شماره ثبت الزامی است." },
-                })}
+                {...register("callNo")}
                 disabled={isPending || isSubmitting}
+                placeholder="مثال: 123456"
               />
               <div className="err">{errors.callNo?.message}</div>
             </div>
@@ -127,16 +110,11 @@ export default function BookForm({
               <input
                 id="copies"
                 type="number"
-                defaultValue={editValues?.copies || 1}
-                min={1}
-                max={1000}
                 {...register("copies", {
-                  setValueAs: (value) => Number(value),
-                  min: 0,
-                  max: 1000,
-                  required: { value: true, message: "تعداد نسخه الزامی است." },
+                  setValueAs: (value) => (value === "" ? 1 : Number(value)),
                 })}
                 disabled={isPending || isSubmitting}
+                min={1}
               />
               <div className="err">{errors.copies?.message}</div>
               <div className="err">{error?.message}</div>

@@ -19,7 +19,11 @@ export default function LoanForm({
     reset,
   } = useForm<LoanSchemaType>({
     resolver: zodResolver(loanSchema),
+    defaultValues: {
+      days: 30,
+    },
   });
+
   const { data: booksData } = useBooks();
   const { data: membersData } = useMembers();
   const { mutate, isPending, error } = useLibraryMutation({
@@ -36,22 +40,27 @@ export default function LoanForm({
       <form className="modal" onSubmit={handleSubmit((data) => mutate(data))}>
         <div className="modal-head">
           <h2>ثبت امانت جدید</h2>
-          <button className="modal-close" onClick={() => onCloseModal()}>
+          <button
+            className="modal-close"
+            type="button"
+            onClick={() => onCloseModal()}
+          >
             ✕
           </button>
         </div>
 
         <div className="modal-body">
-          <div className="field">
+          <div className={`field ${errors.bookId && "invalid"}`}>
             <label htmlFor="book">کتاب</label>
             <select
               id="book"
               {...register("bookId")}
               disabled={isPending || isSubmitting}
             >
+              <option value="">انتخاب کتاب...</option>
               {booksData?.books.map(
                 (book) =>
-                  book.available && (
+                  book.available > 0 && (
                     <option value={book.id} key={book.id}>
                       {book.title} ({book.available} موجود)
                     </option>
@@ -60,13 +69,15 @@ export default function LoanForm({
             </select>
             <div className="err">{errors.bookId?.message}</div>
           </div>
-          <div className="field" id="f-member">
+
+          <div className={`field ${errors.memberId && "invalid"}`}>
             <label htmlFor="member">عضو</label>
             <select
               id="member"
               {...register("memberId")}
               disabled={isPending || isSubmitting}
             >
+              <option value="">انتخاب عضو...</option>
               {membersData?.members.map((member) => (
                 <option value={member.id} key={member.id}>
                   {member.name}
@@ -75,18 +86,17 @@ export default function LoanForm({
             </select>
             <div className="err">{errors.memberId?.message}</div>
           </div>
-          <div className="field" id="f-due">
+
+          <div className={`field ${errors.days && "invalid"}`}>
             <label htmlFor="days">مدت امانت (روز)</label>
             <input
               id="days"
               type="number"
-              min="1"
-              defaultValue="30"
               {...register("days", {
-                setValueAs: (value) => Number(value),
-                min: 1,
+                setValueAs: (value) => (value === "" ? 30 : Number(value)),
               })}
               disabled={isPending || isSubmitting}
+              placeholder="تعداد روز را وارد کنید"
             />
             <div className="err">{errors.days?.message}</div>
             <div className="err">{errors.form?.message}</div>
@@ -95,7 +105,11 @@ export default function LoanForm({
         </div>
 
         <div className="modal-foot">
-          <button className="btn btn-primary" type="submit">
+          <button
+            className="btn btn-primary"
+            type="submit"
+            disabled={isPending || isSubmitting}
+          >
             {(isPending || isSubmitting) && <Spinner />}
             ثبت امانت
           </button>

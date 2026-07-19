@@ -24,7 +24,7 @@ export default function Register() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
-    register: registerField,
+    register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
@@ -51,9 +51,7 @@ export default function Register() {
       await registerUser(data.name, data.email, data.password);
       navigate("/", { replace: true });
     } catch (err) {
-      setSubmitError(
-        err instanceof Error ? err.message : "Registration failed",
-      );
+      setSubmitError(err instanceof Error ? err.message : "ثبت نام ناموفق بود");
     }
   };
 
@@ -61,52 +59,38 @@ export default function Register() {
     <div className="auth">
       <h1>ثبت نام</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="auth-field">
+        <div className={`auth-field ${errors.name && "invalid"}`}>
           <label htmlFor="name">نام</label>
           <input
             id="name"
             type="text"
-            {...registerField("name", {
-              required: "نام الزامی است",
-              minLength: {
-                value: 2,
-                message: "نام باید حداقل 2 کاراکتر باشد",
-              },
-            })}
+            {...register("name")}
             disabled={loading || isSubmitting}
+            placeholder="نام کامل را وارد کنید"
           />
           <div className="err">{errors.name?.message}</div>
         </div>
 
-        <div className="auth-field">
+        <div className={`auth-field ${errors.email && "invalid"}`}>
           <label htmlFor="email">ایمیل</label>
           <input
             id="email"
             type="email"
-            {...registerField("email", {
-              required: "ایمیل الزامی است",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "ایمیل معتبر وارد کنید",
-              },
-            })}
+            {...register("email")}
             disabled={loading || isSubmitting}
+            placeholder="example@email.com"
           />
           <div className="err">{errors.email?.message}</div>
         </div>
 
-        <div className="auth-field">
+        <div className={`auth-field ${errors.password && "invalid"}`}>
           <label htmlFor="password">رمز عبور</label>
           <input
             id="password"
             type="password"
-            {...registerField("password", {
-              required: "رمز عبور الزامی است",
-              minLength: {
-                value: 6,
-                message: "رمز عبور باید حداقل 6 کاراکتر باشد",
-              },
-            })}
+            {...register("password")}
+            disabled={loading || isSubmitting}
+            placeholder="رمز عبور را وارد کنید"
           />
           <div className="err">{errors.password?.message}</div>
           {(error || submitError) && (
