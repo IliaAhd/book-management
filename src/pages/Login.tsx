@@ -17,7 +17,7 @@ export default function Login() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
-    register: registerField,
+    register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
@@ -43,7 +43,7 @@ export default function Login() {
       await login(data.email, data.password);
       navigate("/", { replace: true });
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Login failed");
+      setSubmitError(err instanceof Error ? err.message : "ورود ناموفق بود");
     }
   };
 
@@ -51,32 +51,26 @@ export default function Login() {
     <div className="auth">
       <h1>ورود به حساب کاربری</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="auth-field">
+        <div className={`auth-field ${errors.email && "invalid"}`}>
           <label htmlFor="email">ایمیل</label>
           <input
             id="email"
             type="email"
-            {...registerField("email", {
-              required: "ایمیل الزامی است",
-            })}
+            {...register("email")}
             disabled={loading || isSubmitting}
+            placeholder="example@email.com"
           />
           <div className="err">{errors.email?.message}</div>
         </div>
 
-        <div className="auth-field">
+        <div className={`auth-field ${errors.password && "invalid"}`}>
           <label htmlFor="password">رمز عبور</label>
           <input
             id="password"
             type="password"
-            {...registerField("password", {
-              required: "رمز عبور الزامی است",
-              minLength: {
-                value: 6,
-                message: "رمز عبور باید حداقل 6 کاراکتر باشد",
-              },
-            })}
+            {...register("password")}
             disabled={loading || isSubmitting}
+            placeholder="رمز عبور را وارد کنید"
           />
           <div className="err">{errors.password?.message}</div>
           {(error || submitError) && (

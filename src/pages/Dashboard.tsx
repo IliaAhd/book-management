@@ -1,12 +1,9 @@
+import { FiArrowLeft } from "react-icons/fi";
 import Spinner from "../components/Spinner";
 import Topbar from "../components/Topbar";
 import { useAuth } from "../hooks/useAuth";
 import { useDashboard } from "../hooks/useLibrary";
 import { date } from "../utils/date";
-import { FiArrowLeft } from "react-icons/fi";
-// In your main index.js or App.js
-
-// In the component where you use it
 
 export default function Dashboard() {
   const { data, isPending } = useDashboard();
@@ -22,6 +19,15 @@ export default function Dashboard() {
       />
 
       <div className="content">
+        <div className="user">
+          <div>
+            <span>نام کاربری:</span> <span>{user?.name}</span>
+          </div>
+          <div>
+            <span>ایمیل:</span> <span>{user?.email}</span>
+          </div>
+        </div>
+
         <div className="stat-row">
           <div className="stat-card">
             <div className="lbl">مجموع نسخه‌های کتاب</div>
@@ -52,8 +58,8 @@ export default function Dashboard() {
           <div>
             <h3 className="panel-title">نزدیک‌ترین سررسیدها</h3>
             <div className="mini-list">
-              {data?.upcomingDue ? (
-                data.upcomingDue.map((due) => (
+              {data?.upcomingDue && data.upcomingDue.length ? (
+                data?.upcomingDue.map((due) => (
                   <div className="mini-row" key={due.id}>
                     <span
                       style={{
@@ -74,8 +80,7 @@ export default function Dashboard() {
                         fontSize: "12px",
                       }}
                     >
-                      {due.overdue && "(دیرکرد)"}
-                      {date(due.dueDate)}
+                      {due.overdue && "(دیرکرد)"} {date(due.dueDate)}
                     </span>
                   </div>
                 ))
@@ -89,8 +94,8 @@ export default function Dashboard() {
           <div>
             <h3 className="panel-title">کتاب‌های بدون نسخه موجود</h3>
             <div className="mini-list">
-              {data?.outOfStock ? (
-                data.outOfStock.map((book) => (
+              {data?.outOfStock && data.outOfStock.length ? (
+                data?.outOfStock.map((book) => (
                   <div className="mini-row" key={book.id}>
                     <span>{book.title}</span>
                     <span className="muted">{book.callNo}</span>

@@ -10,12 +10,7 @@ export default function ProtectedRoute({
 }) {
   const { isAuthenticated, loading } = useAuth();
 
-  if (loading)
-    return (
-      <div className="auth">
-        <Loader />
-      </div>
-    );
+  if (loading) return <Loader />;
 
   if (!isAuthenticated) return <Navigate to="/login" replace />;
 

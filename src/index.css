@@ -33,15 +33,14 @@ body {
 }
 body {
   font-family: "vazirmatn", sans-serif;
-  background: var(--forest-deep);
-  color: var(--ink);
-  min-height: 100vh;
 }
 
 /*  App shell  */
 #root {
   display: flex;
-  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--forest-deep);
+  color: var(--ink);
 }
 
 /*  Sidebar  */
@@ -55,7 +54,7 @@ body {
   padding: 26px 18px;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
 }
 .brand {
   display: flex;
@@ -252,6 +251,19 @@ main {
 }
 
 /*  Dashboard  */
+.user {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
 .stat-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -267,7 +279,8 @@ main {
   position: relative;
   overflow: hidden;
 }
-.stat-card::after {
+.stat-card::after,
+.user:after {
   content: "";
   position: absolute;
   right: 0;
@@ -413,6 +426,7 @@ select.filter {
   box-shadow: var(--shadow);
   padding: 16px 16px 14px;
   position: relative;
+  word-wrap: break-word;
 }
 .idx-card::before {
   content: "";
@@ -628,30 +642,6 @@ tbody tr:hover {
   color: #3d4a40;
 }
 
-/* .toast {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--forest-dark);
-  color: var(--white);
-  padding: 11px 22px;
-  border-radius: 30px;
-  font-size: 13px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.25s;
-  z-index: 80;
-}
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.toast.err {
-  background: var(--stamp);
-} */
-
 /* mobile */
 .mobile-topbar {
   display: none;
@@ -709,6 +699,10 @@ tbody tr:hover {
   }
   .card-grid {
     grid-template-columns: 1fr;
+  }
+  .user {
+    display: flex;
+    flex-direction: column;
   }
 }
 
