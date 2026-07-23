@@ -331,14 +331,29 @@ main {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
+  width: 100%;
 }
 .mini-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  min-width: 0;
   padding: 11px 16px;
   border-bottom: 1px solid var(--paper-2);
   font-size: 13.5px;
+}
+.mini-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mini-row > span:first-child {
+  flex: 1 1 0;
+  flex-wrap: wrap;
+}
+.mini-row > span:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .mini-row:last-child {
   border-bottom: none;
