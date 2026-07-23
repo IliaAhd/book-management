@@ -22,13 +22,13 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<AppLayout />}>
+          <Route path="/" element={<AppLayout />}>
+            <Route path="contact" element={<Contact />} />
+            <Route element={<ProtectedRoute />}>
               <Route index element={<Dashboard />} />
               <Route path="books" element={<Books />} />
               <Route path="members" element={<Members />} />
               <Route path="loans" element={<Loans />} />
-              <Route path="contact" element={<Contact />} />
             </Route>
           </Route>
 
