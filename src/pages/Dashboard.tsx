@@ -14,7 +14,7 @@ export default function Dashboard() {
       <Topbar
         title="داشبورد"
         description="نمای کلی وضعیت کتابخانه"
-        btn={`خروج از حساب ${user?.name}`}
+        btn={"خروج از حساب"}
         onClick={logout}
       />
 
@@ -71,6 +71,7 @@ export default function Dashboard() {
                       <span>{due.bookTitle}</span>
                       <FiArrowLeft />
                       <span className="muted">{due.memberName}</span>
+                      <span className="muted">({due.memberPhone})</span>
                     </span>
                     <span
                       style={{

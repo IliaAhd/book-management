@@ -24,8 +24,8 @@ export default function LoanForm({
     },
   });
 
-  const { data: booksData } = useBooks();
-  const { data: membersData } = useMembers();
+  const { data: booksData, isPending: booksPending } = useBooks();
+  const { data: membersData, isPending: membersPending } = useMembers();
   const { mutate, isPending, error } = useLibraryMutation({
     key: "loans",
     onSuccess: () => {
@@ -34,6 +34,8 @@ export default function LoanForm({
       onCloseModal();
     },
   });
+
+  const isLoading = booksPending || membersPending || isPending || isSubmitting;
 
   return (
     <div className="overlay">
@@ -52,38 +54,52 @@ export default function LoanForm({
         <div className="modal-body">
           <div className={`field ${errors.bookId && "invalid"}`}>
             <label htmlFor="book">کتاب</label>
-            <select
-              id="book"
-              {...register("bookId")}
-              disabled={isPending || isSubmitting}
-            >
-              <option value="">انتخاب کتاب...</option>
-              {booksData?.books.map(
-                (book) =>
-                  book.available > 0 && (
-                    <option value={book.id} key={book.id}>
-                      {book.title} ({book.available} موجود)
-                    </option>
-                  ),
-              )}
-            </select>
+            {!booksPending ? (
+              <select id="book" {...register("bookId")} disabled={isLoading}>
+                {booksData?.books.map(
+                  (book) =>
+                    book.available > 0 && (
+                      <option
+                        value={book.id}
+                        key={book.id}
+                        disabled={isLoading}
+                      >
+                        {book.title} ({book.available} موجود)
+                      </option>
+                    ),
+                )}
+              </select>
+            ) : (
+              <select disabled>
+                <option>در حال بارگذاری...</option>
+              </select>
+            )}
             <div className="err">{errors.bookId?.message}</div>
           </div>
 
           <div className={`field ${errors.memberId && "invalid"}`}>
             <label htmlFor="member">عضو</label>
-            <select
-              id="member"
-              {...register("memberId")}
-              disabled={isPending || isSubmitting}
-            >
-              <option value="">انتخاب عضو...</option>
-              {membersData?.members.map((member) => (
-                <option value={member.id} key={member.id}>
-                  {member.name}
-                </option>
-              ))}
-            </select>
+            {!membersPending ? (
+              <select
+                id="member"
+                {...register("memberId")}
+                disabled={isLoading}
+              >
+                {membersData?.members.map((member) => (
+                  <option
+                    value={member.id}
+                    key={member.id}
+                    disabled={isLoading}
+                  >
+                    {member.name}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <select disabled>
+                <option>در حال بارگذاری...</option>
+              </select>
+            )}
             <div className="err">{errors.memberId?.message}</div>
           </div>
 
@@ -95,7 +111,7 @@ export default function LoanForm({
               {...register("days", {
                 setValueAs: (value) => (value === "" ? 30 : Number(value)),
               })}
-              disabled={isPending || isSubmitting}
+              disabled={isLoading}
               placeholder="تعداد روز را وارد کنید"
             />
             <div className="err">{errors.days?.message}</div>
@@ -108,9 +124,9 @@ export default function LoanForm({
           <button
             className="btn btn-primary"
             type="submit"
-            disabled={isPending || isSubmitting}
+            disabled={isLoading}
           >
-            {(isPending || isSubmitting) && <Spinner />}
+            {(isSubmitting || isPending) && <Spinner />}
             ثبت امانت
           </button>
           <button

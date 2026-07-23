@@ -10,6 +10,7 @@ export interface DashboardResponse {
       bookTitle: string;
       dueDate: Date;
       memberName: string;
+      memberPhone: string;
       overdue: boolean;
     },
   ];
