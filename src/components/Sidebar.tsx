@@ -32,6 +32,9 @@ export default function Sidebar() {
         <NavLink className="tab-btn" to="/loans">
           <span>امانت‌ها</span>
         </NavLink>
+        <NavLink className="tab-btn" to="/contact">
+          <span>تماس با ما</span>
+        </NavLink>
       </nav>
       <div className="sidebar-foot">
         <a

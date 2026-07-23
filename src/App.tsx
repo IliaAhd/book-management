@@ -10,6 +10,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Books = lazy(() => import("./pages/Books"));
 const Members = lazy(() => import("./pages/Members"));
 const Loans = lazy(() => import("./pages/Loans"));
+const Contact = lazy(() => import("./pages/Contact"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 
@@ -21,8 +22,9 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<AppLayout />}>
+          <Route path="/" element={<AppLayout />}>
+            <Route path="contact" element={<Contact />} />
+            <Route element={<ProtectedRoute />}>
               <Route index element={<Dashboard />} />
               <Route path="books" element={<Books />} />
               <Route path="members" element={<Members />} />

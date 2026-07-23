@@ -90,6 +90,9 @@ export default function Login() {
         <div>
           <Link to="/register">حساب کاربری ندارید؟ ثبت نام کنید</Link>
         </div>
+        <div>
+          <Link to="/contact">تماس با ما</Link>
+        </div>
       </form>
     </div>
   );
