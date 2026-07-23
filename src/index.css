@@ -410,7 +410,9 @@ main {
   box-shadow: var(--shadow);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 .contact-card:hover {
   transform: translateY(-2px);
@@ -860,6 +862,19 @@ tbody tr:hover {
   100% {
     transform: rotate(360deg);
   }
+}
+
+.pending {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 10rem;
+  gap: 1rem;
+  color: var(--white);
+  background-color: var(--ok);
 }
 
 .book-loader {
