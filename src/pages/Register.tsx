@@ -110,6 +110,10 @@ export default function Register() {
         <div>
           <Link to="/login">قبلاً ثبت نام کرده‌اید؟ وارد شوید</Link>
         </div>
+
+        <div>
+          <Link to="/contact">تماس با ما</Link>
+        </div>
       </form>
     </div>
   );
