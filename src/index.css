@@ -35,6 +35,14 @@ body {
   font-family: "vazirmatn", sans-serif;
 }
 
+#nprogress .bar {
+  background: var(--brass);
+  height: 3px;
+}
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--brass), 0 0 5px var(--brass);
+}
+
 /*  App shell  */
 #root {
   display: flex;

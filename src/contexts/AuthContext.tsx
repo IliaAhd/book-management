@@ -10,6 +10,7 @@ import { AuthContext } from "../hooks/useAuth";
 import { authApi } from "../services/authApi";
 import type { AuthContextType, User } from "../types/auth";
 import { cookieUtils } from "../utils/cookie";
+import NProgress from "../utils/progress";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -25,6 +26,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = useCallback(async (email: string, password: string) => {
     setLoading(true);
     setError(null);
+    NProgress.start();
 
     try {
       const response = await authApi.login({ email, password });
@@ -36,6 +38,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       throw err;
     } finally {
       setLoading(false);
+      NProgress.done();
     }
   }, []);
 
@@ -43,6 +46,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     async (name: string, email: string, password: string) => {
       setLoading(true);
       setError(null);
+      NProgress.start();
 
       try {
         const response = await authApi.register({ name, email, password });
@@ -55,6 +59,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         throw err;
       } finally {
         setLoading(false);
+        NProgress.done();
       }
     },
     [],
