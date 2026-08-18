@@ -12,7 +12,7 @@ const socialLinks = [
   {
     label: "گیت‌هاب",
     description: "برای مشاهدهٔ پروژه‌ها و کدهای من",
-    href: "https://github.com/iliaahd",
+    href: "https://github.com/IliaAhadi",
     handle: "github.com/iliaahd",
     icon: FaGithub,
   },
@@ -30,28 +30,30 @@ export default function Contact() {
         <div className="contact-intro">
           <h2>راه‌های ارتباطی</h2>
           <p>
-            برای همکاری، پیشنهاد یا پیگیری پروژه‌ها می‌توانید از طریق لینکدین
-            یا گیت‌هاب پیام دهید.
+            برای همکاری، پیشنهاد یا پیگیری پروژه‌ها می‌توانید از طریق لینکدین یا
+            گیت‌هاب پیام دهید.
           </p>
         </div>
 
         <div className="contact-grid">
-          {socialLinks.map(({ label, description, href, handle, icon: Icon }) => (
-            <a
-              className="contact-card"
-              href={href}
-              key={label}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon aria-hidden="true" />
-              <div>
-                <h3>{label}</h3>
-                <p>{description}</p>
-                <span dir="ltr">{handle}</span>
-              </div>
-            </a>
-          ))}
+          {socialLinks.map(
+            ({ label, description, href, handle, icon: Icon }) => (
+              <a
+                className="contact-card"
+                href={href}
+                key={label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden="true" />
+                <div>
+                  <h3>{label}</h3>
+                  <p>{description}</p>
+                  <span dir="ltr">{handle}</span>
+                </div>
+              </a>
+            ),
+          )}
         </div>
       </section>
     </>
